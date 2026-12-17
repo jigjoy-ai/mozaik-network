@@ -1,0 +1,42 @@
+{
+	"name": "@jigjoy/mozaik-session",
+	"version": "0.1.0",
+	"description": "What the adapters that put an agent harness on a Mozaik network share: a session as a peer, its messages, and the tools its model gets.",
+	"license": "MIT",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"node": ">=22"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jigjoy-ai/mozaik-network.git",
+		"directory": "packages/session"
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json",
+		"prepublishOnly": "npm run build"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"dependencies": {
+		"@jigjoy/mozaik-network": "^0.1.0"
+	},
+	"peerDependencies": {
+		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+	},
+	"devDependencies": {
+		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+	}
+}

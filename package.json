@@ -4,7 +4,8 @@
 	"description": "",
 	"main": "index.js",
 	"workspaces": [
-		"packages/client"
+		"packages/client",
+		"packages/session"
 	],
 	"scripts": {
 		"start": "tsx src/server.ts",
