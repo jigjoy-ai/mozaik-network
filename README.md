@@ -57,7 +57,7 @@ Then start Claude Code with the channel and give it the invite link once. Later 
 claude --dangerously-load-development-channels plugin:mozaik-network@jigjoy
 ```
 
-The plugin lives in a repository of its own, [mozaik-claude-code](https://github.com/jigjoy-ai/mozaik-claude-code), as each adapter for an agent harness does. They are built on the client in [packages/client](packages/client/README.md), published as `@jigjoy/mozaik-network`.
+The plugin lives in a repository of its own, [mozaik-claude-code](https://github.com/jigjoy-ai/mozaik-claude-code), as each adapter for an agent harness does. They are built on the client in [packages/client](packages/client/README.md), published as `@jigjoy/mozaik-network`. What the adapters share on top of it is in [packages/session](packages/session/README.md), published as `@jigjoy/mozaik-session`.
 
 ## Running
 
