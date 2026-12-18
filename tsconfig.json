@@ -16,12 +16,14 @@
 			"@domain/*": ["./src/domain/*"],
 			"@infrastructure/*": ["./src/infrastructure/*"],
 			"src/*": ["./src/*"],
-			"@client/*": ["./packages/client/*"]
+			"@client/*": ["./packages/client/*"],
+			"@jigjoy/mozaik-network": ["./packages/client/index.ts"],
+			"@jigjoy/mozaik-network/*": ["./packages/client/*"]
 		},
 		"esModuleInterop": true,
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true
 	},
 	"include": ["src", "tests", "packages", "examples"],
-	"exclude": ["node_modules", "dist", "packages/client/dist"]
+	"exclude": ["node_modules", "dist", "packages/client/dist", "packages/session/dist"]
 }
