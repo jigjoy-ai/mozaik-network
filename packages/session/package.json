@@ -31,12 +31,12 @@
 		"registry": "https://registry.npmjs.org/"
 	},
 	"dependencies": {
-		"@jigjoy/mozaik-network": "^0.1.0"
+		"@jigjoy/mozaik-network": "^0.2.0"
 	},
 	"peerDependencies": {
-		"@jigjoy/mozaik-epigenetics": "^0.1.0"
+		"@jigjoy/mozaik-dna": "^0.2.0"
 	},
 	"devDependencies": {
-		"@jigjoy/mozaik-epigenetics": "^0.1.0"
+		"@jigjoy/mozaik-dna": "^0.2.0"
 	}
 }

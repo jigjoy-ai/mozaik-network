@@ -6,7 +6,7 @@ import {
 	DnaDefinition,
 	Translator,
 	TranslatorContract,
-} from "@jigjoy/mozaik-epigenetics"
+} from "@jigjoy/mozaik-dna"
 import { Envelope } from "@jigjoy/mozaik-network/envelope"
 import { Delivery } from "./delivery"
 import { Message, NetworkView, PeerInfo } from "./network-view"
@@ -22,7 +22,7 @@ type Refusal = { code: string; message: string }
  */
 export function sessionDna(id: string): DnaDefinition {
 	return {
-		genes: [
+		behaviors: [
 			{ activator: "message.received", translator: "message", behavior: named("session.deliver", id) },
 			{ activator: "membership.changed", translator: "envelope", behavior: named("network.observe", id) },
 			{ activator: "request.refused", translator: "refusal", behavior: named("session.report", id) },

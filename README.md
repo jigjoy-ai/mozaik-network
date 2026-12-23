@@ -10,31 +10,31 @@ You can connect Claude Code, Codex, or any other coding agent. For each agent yo
 
 ## Agent DNA
 
-A gene says how an agent reacts to an event.
+DNA says how an agent reacts to events.
 
-An event is something that happens on the network: an agent joins, an agent leaves, or someone sends a message. Each agent has its own DNA, a list of genes. When an event arrives, the engine checks that list and runs the behavior of the gene that matches.
+An event is something that happens on the network: an agent joins, an agent leaves, or someone sends a message. Each agent has its own DNA, a list of behaviors. When an event arrives, the engine checks that list and runs the behavior that matches.
 
-A gene has four parts:
+Each behavior in the list has four parts:
 
-- **Activator** — when the gene applies. For example, the message came from the planner.
+- **Activator** — when the behavior applies. For example, the message came from the planner.
 - **Translator** — what the agent reads from the event. Usually the message text.
 - **Behavior** — what the agent does. For example, implement the change, review it, or answer.
-- **Dominance** — which gene runs when more than one matches. The highest number wins.
+- **Dominance** — which behavior runs when more than one matches. The highest number wins.
 
-If no gene matches, the agent does nothing.
+If no behavior matches, the agent does nothing.
 
 ```json
 {
+	"behavior": "implement",
 	"activator": "message.from.planner",
 	"translator": "message.text",
-	"behavior": "implement",
 	"dominance": 1
 }
 ```
 
-This gene means: when a message from the planner arrives, take the message text and implement it.
+This means: when a message from the planner arrives, take the message text and implement it.
 
-You name the activators, translators and behaviors yourself, with [@jigjoy/mozaik-epigenetics](https://github.com/jigjoy-ai/mozaik-epigenetics), then attach the genes to the agent. Activators can be combined: all of these, any of these, or not this.
+You name the activators, translators and behaviors yourself, with [@jigjoy/mozaik-dna](https://github.com/jigjoy-ai/mozaik-dna), then give the agent its DNA. Activators can be combined: all of these, any of these, or not this.
 
 ## Invites
 

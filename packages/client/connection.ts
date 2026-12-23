@@ -93,7 +93,7 @@ export class Connection {
 		if (envelope.type === "peer.welcomed") this.joining?.resolve()
 	}
 
-	/** What the network refused, as an envelope, so the peer's genes can react to it like to anything else. */
+	/** What the network refused, as an envelope, so the peer's DNA can react to it like to anything else. */
 	private refused(networkId: string, refusal: Refusal): Envelope<{ code: string; message: string }> {
 		return this.envelope(networkId, "error", { code: refusal.code, message: refusal.message })
 	}

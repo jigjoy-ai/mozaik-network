@@ -1,5 +1,5 @@
 import { Envelope } from "./envelope"
-import { expressGene, DnaDefinition } from "@jigjoy/mozaik-epigenetics"
+import { expressBehavior, DnaDefinition } from "@jigjoy/mozaik-dna"
 import { PeerManifest } from "./peer-manifest"
 
 export type PeerRole = "agent" | "application" | "device"
@@ -30,6 +30,6 @@ export class Peer {
 	}
 
 	async receive(envelope: Envelope<any>): Promise<void> {
-		await expressGene(this.dna, envelope)
+		await expressBehavior(this.dna, envelope)
 	}
 }
