@@ -1,7 +1,7 @@
 {
 	"name": "@jigjoy/mozaik-network",
 	"version": "0.1.0",
-	"description": "Join a Mozaik network as a peer: connect, send and receive messages, and react to them by rules.",
+	"description": "Join a Mozaik network as a peer: connect, send and receive messages, and react to them by its DNA.",
 	"license": "MIT",
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -35,9 +35,9 @@
 		"registry": "https://registry.npmjs.org/"
 	},
 	"peerDependencies": {
-		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+		"@jigjoy/mozaik-epigenetics": "^0.1.0"
 	},
 	"devDependencies": {
-		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+		"@jigjoy/mozaik-epigenetics": "^0.1.0"
 	}
 }

@@ -1,5 +1,5 @@
 import { Envelope } from "./envelope"
-import { applyPolicy, PolicyDefinition } from "@jigjoy/mozaik-rule-engine"
+import { expressGene, DnaDefinition } from "@jigjoy/mozaik-epigenetics"
 import { PeerManifest } from "./peer-manifest"
 
 export type PeerRole = "agent" | "application" | "device"
@@ -10,19 +10,19 @@ export class Peer {
 	readonly token: string
 	/** The network the peer was invited to, when it was created with an invite. */
 	readonly invitedTo: string | undefined
-	private policy: PolicyDefinition
+	private dna: DnaDefinition
 	private manifest: PeerManifest
 
-	constructor(id: string, manifest: PeerManifest, policy: PolicyDefinition, token: string, invitedTo?: string) {
+	constructor(id: string, manifest: PeerManifest, dna: DnaDefinition, token: string, invitedTo?: string) {
 		this.id = id
-		this.policy = policy
+		this.dna = dna
 		this.manifest = manifest
 		this.token = token
 		this.invitedTo = invitedTo
 	}
 
-	getPolicy(): PolicyDefinition {
-		return this.policy
+	getDna(): DnaDefinition {
+		return this.dna
 	}
 
 	getManifest(): PeerManifest {
@@ -30,6 +30,6 @@ export class Peer {
 	}
 
 	async receive(envelope: Envelope<any>): Promise<void> {
-		await applyPolicy(this.policy, envelope)
+		await expressGene(this.dna, envelope)
 	}
 }

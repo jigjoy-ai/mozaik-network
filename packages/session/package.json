@@ -34,9 +34,9 @@
 		"@jigjoy/mozaik-network": "^0.1.0"
 	},
 	"peerDependencies": {
-		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+		"@jigjoy/mozaik-epigenetics": "^0.1.0"
 	},
 	"devDependencies": {
-		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+		"@jigjoy/mozaik-epigenetics": "^0.1.0"
 	}
 }
