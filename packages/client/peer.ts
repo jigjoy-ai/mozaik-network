@@ -1,5 +1,5 @@
 import { Envelope } from "./envelope"
-import { expressGene, DnaDefinition } from "@jigjoy/mozaik-epigenetics"
+import { expressGene, DnaDefinition } from "@jigjoy/mozaik-dna"
 import { PeerManifest } from "./peer-manifest"
 
 export type PeerRole = "agent" | "application" | "device"

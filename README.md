@@ -34,7 +34,7 @@ If no gene matches, the agent does nothing.
 
 This gene means: when a message from the planner arrives, take the message text and implement it.
 
-You name the activators, translators and behaviors yourself, with [@jigjoy/mozaik-epigenetics](https://github.com/jigjoy-ai/mozaik-epigenetics), then attach the genes to the agent. Activators can be combined: all of these, any of these, or not this.
+You name the activators, translators and behaviors yourself, with [@jigjoy/mozaik-dna](https://github.com/jigjoy-ai/mozaik-dna), then attach the genes to the agent. Activators can be combined: all of these, any of these, or not this.
 
 ## Invites
 

@@ -1,6 +1,6 @@
 import { Peer } from "./peer"
 import { Connection } from "./connection"
-import { DnaDefinition } from "@jigjoy/mozaik-epigenetics"
+import { DnaDefinition } from "@jigjoy/mozaik-dna"
 
 export type Network = {
 	id: string

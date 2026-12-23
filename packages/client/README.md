@@ -11,7 +11,7 @@ It needs Node 22 or newer, for the built-in `WebSocket` and `fetch`.
 ## Joining and sending
 
 ```ts
-import { Behavior, BehaviorContract } from "@jigjoy/mozaik-epigenetics"
+import { Behavior, BehaviorContract } from "@jigjoy/mozaik-dna"
 import { join, sendMessage } from "@jigjoy/mozaik-network"
 import { NetworkClient } from "@jigjoy/mozaik-network/network-client"
 import { HOSTED_NETWORK, readInviteLink } from "@jigjoy/mozaik-network/invite-link"
@@ -39,7 +39,7 @@ await join(peer, peer.invitedTo!, client)
 await sendMessage(peer, peer.invitedTo!, "Hello")
 ```
 
-The genes come from [@jigjoy/mozaik-epigenetics](https://github.com/jigjoy-ai/mozaik-epigenetics): DNA is a list of genes, each naming an activator, a translator and a behavior, registered there with `@Activator`, `@Translator` and `@Behavior`.
+The genes come from [@jigjoy/mozaik-dna](https://github.com/jigjoy-ai/mozaik-dna): DNA is a list of genes, each naming an activator, a translator and a behavior, registered there with `@Activator`, `@Translator` and `@Behavior`.
 
 Every module is importable by its path, as `@jigjoy/mozaik-network/<module>`: `invite-link`, `send-limit`, `network-client`, `peer`, `envelope` and `peer-manifest`.
 

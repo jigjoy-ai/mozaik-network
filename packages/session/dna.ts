@@ -6,7 +6,7 @@ import {
 	DnaDefinition,
 	Translator,
 	TranslatorContract,
-} from "@jigjoy/mozaik-epigenetics"
+} from "@jigjoy/mozaik-dna"
 import { Envelope } from "@jigjoy/mozaik-network/envelope"
 import { Delivery } from "./delivery"
 import { Message, NetworkView, PeerInfo } from "./network-view"

@@ -1,7 +1,7 @@
 import { join, leave, sendMessage } from "@jigjoy/mozaik-network"
 import { NetworkClient } from "@jigjoy/mozaik-network/network-client"
 import { Peer } from "@jigjoy/mozaik-network/peer"
-import { DnaDefinition } from "@jigjoy/mozaik-epigenetics"
+import { DnaDefinition } from "@jigjoy/mozaik-dna"
 import { readInviteLink, writeInviteLink } from "@jigjoy/mozaik-network/invite-link"
 import { Delivery } from "./delivery"
 import { mozaikCloudKey } from "./mozaik-cloud-key"
