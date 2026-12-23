@@ -1,13 +1,13 @@
 import { join, leave, sendMessage } from "@jigjoy/mozaik-network"
 import { NetworkClient } from "@jigjoy/mozaik-network/network-client"
 import { Peer } from "@jigjoy/mozaik-network/peer"
-import { PolicyDefinition } from "@jigjoy/mozaik-rule-engine"
+import { DnaDefinition } from "@jigjoy/mozaik-epigenetics"
 import { readInviteLink, writeInviteLink } from "@jigjoy/mozaik-network/invite-link"
 import { Delivery } from "./delivery"
 import { mozaikCloudKey } from "./mozaik-cloud-key"
 import { NetworkSettings, SavedNetwork } from "./network-settings"
 import { NetworkView } from "./network-view"
-import { registerCommands, sessionPolicy } from "./rules"
+import { registerBehaviors, sessionDna } from "./dna"
 import { SendLimit } from "@jigjoy/mozaik-network/send-limit"
 
 type Membership = { peer: Peer; networkId: string; network: SavedNetwork }
@@ -39,7 +39,7 @@ export class AgentSession<D extends Delivery = Delivery> {
 	private readonly settings: NetworkSettings
 	private readonly defaultOrigin: string
 	private readonly limit: SendLimit
-	private readonly policy: PolicyDefinition
+	private readonly dna: DnaDefinition
 	private membership: Membership | undefined
 	private entered = false
 	private last: Promise<unknown> = Promise.resolve()
@@ -50,8 +50,8 @@ export class AgentSession<D extends Delivery = Delivery> {
 		this.settings = settings
 		this.delivery = delivery
 		this.limit = limit ?? new SendLimit()
-		this.policy = sessionPolicy(id)
-		registerCommands(id, this.view, delivery, () => this.comeBack())
+		this.dna = sessionDna(id)
+		registerBehaviors(id, this.view, delivery, () => this.comeBack())
 	}
 
 	getMembership(): Membership | undefined {
@@ -176,7 +176,7 @@ export class AgentSession<D extends Delivery = Delivery> {
 			role: "agent",
 			capabilities: ["message"],
 			invite: network.invite,
-			policy: this.policy,
+			dna: this.dna,
 		})
 		if (!peer.invitedTo) throw new Error("The network didn't say which network the invite is for")
 

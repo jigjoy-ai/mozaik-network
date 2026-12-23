@@ -5,7 +5,7 @@ import { Duplex } from "node:stream"
 import { createApp } from "src/app"
 import { initNetworkModule } from "src/network-module"
 import { Accounts } from "@domain/accounts"
-import { commandRegistry, ConditionContract, conditionRegistry, inputResolverRegistry } from "@jigjoy/mozaik-rule-engine"
+import { ActivatorContract, activatorRegistry, behaviorRegistry, translatorRegistry } from "@jigjoy/mozaik-epigenetics"
 import { join, leave, sendMessage } from "@client/index"
 import { NetworkClient } from "@client/network-client"
 import { Envelope } from "@client/envelope"
@@ -18,7 +18,7 @@ class FakeAccounts implements Accounts {
 	}
 }
 
-class TypeIs extends ConditionContract<Envelope<any>> {
+class TypeIs extends ActivatorContract<Envelope<any>> {
 	constructor(private readonly type: string) {
 		super()
 	}
@@ -28,9 +28,9 @@ class TypeIs extends ConditionContract<Envelope<any>> {
 	}
 }
 
-conditionRegistry.register("message.received", new TypeIs("message.sent"))
-conditionRegistry.register("request.refused", new TypeIs("error"))
-inputResolverRegistry.register("envelope", { resolve: async (envelope: Envelope<any>) => envelope })
+activatorRegistry.register("message.received", new TypeIs("message.sent"))
+activatorRegistry.register("request.refused", new TypeIs("error"))
+translatorRegistry.register("envelope", { translate: async (envelope: Envelope<any>) => envelope })
 
 let server: Server
 let origin: string
@@ -51,22 +51,22 @@ afterAll(async () => {
 	await new Promise((resolve) => server.close(resolve))
 })
 
-/** A peer whose rules keep what it hears and what the network refuses it. */
+/** A peer whose genes keep what it hears and what the network refuses it. */
 async function listener(client: NetworkClient, name: string, invite?: string) {
 	const heard: Envelope<any>[] = []
 	const refused: Envelope<any>[] = []
-	commandRegistry.register(`hear.${name}`, { invoke: (envelope: Envelope<any>) => heard.push(envelope) })
-	commandRegistry.register(`refused.${name}`, { invoke: (envelope: Envelope<any>) => refused.push(envelope) })
+	behaviorRegistry.register(`hear.${name}`, { perform: (envelope: Envelope<any>) => heard.push(envelope) })
+	behaviorRegistry.register(`refused.${name}`, { perform: (envelope: Envelope<any>) => refused.push(envelope) })
 
 	const peer = await client.createPeer({
 		name,
 		role: "agent",
 		capabilities: ["message"],
 		invite,
-		policy: {
-			rules: [
-				{ condition: "message.received", inputResolver: "envelope", command: `hear.${name}` },
-				{ condition: "request.refused", inputResolver: "envelope", command: `refused.${name}` },
+		dna: {
+			genes: [
+				{ activator: "message.received", translator: "envelope", behavior: `hear.${name}` },
+				{ activator: "request.refused", translator: "envelope", behavior: `refused.${name}` },
 			],
 		},
 	})
@@ -82,7 +82,7 @@ async function until(condition: () => boolean): Promise<void> {
 }
 
 describe("client", () => {
-	test("a guest made with an invite joins, and each peer hears the other through its rules", async () => {
+	test("a guest made with an invite joins, and each peer hears the other through its genes", async () => {
 		const network = await owner.createNetwork({ name: "team" })
 		const guests = new NetworkClient({ origin })
 		const host = await listener(owner, "host")
@@ -113,7 +113,7 @@ describe("client", () => {
 		await expect(new NetworkClient({ origin }).createNetwork({ name: "no key" })).rejects.toThrow("401")
 	})
 
-	test("what the network refuses later reaches the peer's rules", async () => {
+	test("what the network refuses later reaches the peer's genes", async () => {
 		const network = await owner.createNetwork({ name: "team" })
 		const alone = await listener(owner, "alone")
 		await join(alone.peer, network.id, owner)

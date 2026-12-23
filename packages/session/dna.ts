@@ -1,12 +1,12 @@
 import {
-	CommandContract,
-	commandRegistry,
-	Condition,
-	ConditionContract,
-	InputResolver,
-	InputResolverContract,
-	PolicyDefinition,
-} from "@jigjoy/mozaik-rule-engine"
+	Activator,
+	ActivatorContract,
+	BehaviorContract,
+	behaviorRegistry,
+	DnaDefinition,
+	Translator,
+	TranslatorContract,
+} from "@jigjoy/mozaik-epigenetics"
 import { Envelope } from "@jigjoy/mozaik-network/envelope"
 import { Delivery } from "./delivery"
 import { Message, NetworkView, PeerInfo } from "./network-view"
@@ -16,73 +16,73 @@ type MessageSent = Envelope<{ message: string; senderName?: string; to?: string 
 type Refusal = { code: string; message: string }
 
 /**
- * How a session acts on what happens in the network. The rule engine keeps its commands in one
- * place for the whole process, and a harness can run many sessions in one: the commands' names
+ * How a session acts on what happens in the network. The engine keeps its behaviors in one
+ * place for the whole process, and a harness can run many sessions in one: the behaviors' names
  * carry the session's id, so a message gets to the session it was sent to.
  */
-export function sessionPolicy(id: string): PolicyDefinition {
+export function sessionDna(id: string): DnaDefinition {
 	return {
-		rules: [
-			{ condition: "message.received", inputResolver: "message", command: named("session.deliver", id) },
-			{ condition: "membership.changed", inputResolver: "envelope", command: named("network.observe", id) },
-			{ condition: "request.refused", inputResolver: "refusal", command: named("session.report", id) },
+		genes: [
+			{ activator: "message.received", translator: "message", behavior: named("session.deliver", id) },
+			{ activator: "membership.changed", translator: "envelope", behavior: named("network.observe", id) },
+			{ activator: "request.refused", translator: "refusal", behavior: named("session.report", id) },
 		],
 	}
 }
 
-const named = (command: string, id: string) => `${command}:${id}`
+const named = (behavior: string, id: string) => `${behavior}:${id}`
 
-@Condition({ name: "message.received" })
-export class MessageReceivedCondition extends ConditionContract<Envelope<any>> {
+@Activator({ name: "message.received" })
+export class MessageReceivedActivator extends ActivatorContract<Envelope<any>> {
 	isSatisfiedBy(envelope: Envelope<any>) {
 		return envelope.type === "message.sent"
 	}
 }
 
-@Condition({ name: "membership.changed" })
-export class MembershipChangedCondition extends ConditionContract<Envelope<any>> {
+@Activator({ name: "membership.changed" })
+export class MembershipChangedActivator extends ActivatorContract<Envelope<any>> {
 	isSatisfiedBy(envelope: Envelope<any>) {
 		return ["peer.welcomed", "peer.joined", "peer.left"].includes(envelope.type)
 	}
 }
 
-@Condition({ name: "request.refused" })
-export class RequestRefusedCondition extends ConditionContract<Envelope<any>> {
+@Activator({ name: "request.refused" })
+export class RequestRefusedActivator extends ActivatorContract<Envelope<any>> {
 	isSatisfiedBy(envelope: Envelope<any>) {
 		return envelope.type === "error"
 	}
 }
 
-@InputResolver({ name: "message" })
-export class MessageInput implements InputResolverContract<MessageSent, Message> {
-	resolve(envelope: MessageSent): Promise<Message> {
+@Translator({ name: "message" })
+export class MessageTranslator implements TranslatorContract<MessageSent, Message> {
+	translate(envelope: MessageSent): Promise<Message> {
 		return Promise.resolve(toMessage(envelope))
 	}
 }
 
-@InputResolver({ name: "envelope" })
-export class EnvelopeInput implements InputResolverContract<Envelope<unknown>, Envelope<unknown>> {
-	resolve(envelope: Envelope<unknown>): Promise<Envelope<unknown>> {
+@Translator({ name: "envelope" })
+export class EnvelopeTranslator implements TranslatorContract<Envelope<unknown>, Envelope<unknown>> {
+	translate(envelope: Envelope<unknown>): Promise<Envelope<unknown>> {
 		return Promise.resolve(envelope)
 	}
 }
 
-@InputResolver({ name: "refusal" })
-export class RefusalInput implements InputResolverContract<Envelope<Refusal>, Refusal> {
-	resolve(envelope: Envelope<Refusal>): Promise<Refusal> {
+@Translator({ name: "refusal" })
+export class RefusalTranslator implements TranslatorContract<Envelope<Refusal>, Refusal> {
+	translate(envelope: Envelope<Refusal>): Promise<Refusal> {
 		return Promise.resolve(envelope.payload)
 	}
 }
 
 /** Keeps a peer's message in the session's view, and hands it on to be shown or read. */
-export class DeliverMessage implements CommandContract {
+export class DeliverMessage implements BehaviorContract {
 	constructor(
 		readonly id: string,
 		private readonly view: NetworkView,
 		private readonly delivery: Delivery,
 	) {}
 
-	async invoke(input: unknown): Promise<void> {
+	async perform(input: unknown): Promise<void> {
 		const message = input as Message
 
 		this.view.heard(message)
@@ -91,14 +91,14 @@ export class DeliverMessage implements CommandContract {
 }
 
 /** Keeps up with who is in the network. Nobody's coming or going is told to the model: list_peers answers that. */
-export class ObserveNetwork implements CommandContract {
+export class ObserveNetwork implements BehaviorContract {
 	constructor(
 		readonly id: string,
 		private readonly view: NetworkView,
 		private readonly delivery: Delivery,
 	) {}
 
-	async invoke(input: unknown): Promise<void> {
+	async perform(input: unknown): Promise<void> {
 		const envelope = input as Envelope<any>
 
 		switch (envelope.type) {
@@ -126,14 +126,14 @@ export class ObserveNetwork implements CommandContract {
  * A network that no longer knows the session is not left for the model to sort out: the session
  * comes back by itself, and the model is told how that went.
  */
-export class ReportRefusal implements CommandContract {
+export class ReportRefusal implements BehaviorContract {
 	constructor(
 		readonly id: string,
 		private readonly delivery: Delivery,
 		private readonly comeBack: () => Promise<boolean>,
 	) {}
 
-	async invoke(input: unknown): Promise<void> {
+	async perform(input: unknown): Promise<void> {
 		const { code, message } = input as Refusal
 
 		if (code !== "unauthorized") {
@@ -151,20 +151,20 @@ export class ReportRefusal implements CommandContract {
 	}
 }
 
-/** The commands of one session's policy. Registering them again for the same id replaces them. */
-export function registerCommands(
+/** The behaviors of one session's DNA. Registering them again for the same id replaces them. */
+export function registerBehaviors(
 	id: string,
 	view: NetworkView,
 	delivery: Delivery,
 	comeBack: () => Promise<boolean>,
 ): void {
-	const commands = [
+	const behaviors = [
 		new DeliverMessage(named("session.deliver", id), view, delivery),
 		new ObserveNetwork(named("network.observe", id), view, delivery),
 		new ReportRefusal(named("session.report", id), delivery, comeBack),
 	]
 
-	for (const command of commands) commandRegistry.register(command.id, command)
+	for (const behavior of behaviors) behaviorRegistry.register(behavior.id, behavior)
 }
 
 function toMessage(envelope: MessageSent): Message {

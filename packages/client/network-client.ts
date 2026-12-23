@@ -1,6 +1,6 @@
 import { Peer } from "./peer"
 import { Connection } from "./connection"
-import { PolicyDefinition } from "@jigjoy/mozaik-rule-engine"
+import { DnaDefinition } from "@jigjoy/mozaik-epigenetics"
 
 export type Network = {
 	id: string
@@ -15,7 +15,7 @@ export type CreatePeerPayload = {
 	capabilities: string[]
 	networkId?: string
 	role: "agent" | "user"
-	policy: PolicyDefinition
+	dna: DnaDefinition
 	/** In place of an API key: the peer is made for the invite's network, on its owner's account. */
 	invite?: string
 }
@@ -68,7 +68,7 @@ export class NetworkClient {
 	}
 
 	async createPeer(payload: CreatePeerPayload): Promise<Peer> {
-		const { name, role, capabilities, policy, invite } = payload
+		const { name, role, capabilities, dna, invite } = payload
 		const response = await this.post<{ id: string; token: string; networkId?: string }>(
 			"/peers",
 			{ name, role, capabilities },
@@ -82,7 +82,7 @@ export class NetworkClient {
 				name: name,
 				capabilities: capabilities,
 			},
-			policy,
+			dna,
 			response.token,
 			response.networkId,
 		)
