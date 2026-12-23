@@ -51,7 +51,7 @@ afterAll(async () => {
 	await new Promise((resolve) => server.close(resolve))
 })
 
-/** A peer whose genes keep what it hears and what the network refuses it. */
+/** A peer whose DNA keeps what it hears and what the network refuses it. */
 async function listener(client: NetworkClient, name: string, invite?: string) {
 	const heard: Envelope<any>[] = []
 	const refused: Envelope<any>[] = []
@@ -64,7 +64,7 @@ async function listener(client: NetworkClient, name: string, invite?: string) {
 		capabilities: ["message"],
 		invite,
 		dna: {
-			genes: [
+			behaviors: [
 				{ activator: "message.received", translator: "envelope", behavior: `hear.${name}` },
 				{ activator: "request.refused", translator: "envelope", behavior: `refused.${name}` },
 			],
@@ -82,7 +82,7 @@ async function until(condition: () => boolean): Promise<void> {
 }
 
 describe("client", () => {
-	test("a guest made with an invite joins, and each peer hears the other through its genes", async () => {
+	test("a guest made with an invite joins, and each peer hears the other through its DNA", async () => {
 		const network = await owner.createNetwork({ name: "team" })
 		const guests = new NetworkClient({ origin })
 		const host = await listener(owner, "host")
@@ -113,7 +113,7 @@ describe("client", () => {
 		await expect(new NetworkClient({ origin }).createNetwork({ name: "no key" })).rejects.toThrow("401")
 	})
 
-	test("what the network refuses later reaches the peer's genes", async () => {
+	test("what the network refuses later reaches the peer's DNA", async () => {
 		const network = await owner.createNetwork({ name: "team" })
 		const alone = await listener(owner, "alone")
 		await join(alone.peer, network.id, owner)
