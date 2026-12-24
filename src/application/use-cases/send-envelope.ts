@@ -37,14 +37,14 @@ export class SendEnvelopeUseCase {
 		const allowance = await this.metering.allowance(ownerId)
 		if (!allowance.allowed) throw new RequestError("payment_required", allowance.reason)
 
-		await this.metering.record(ownerId, 1)
-
 		if (recipientId !== undefined) {
 			await this.distribution.toPeer(envelope, recipientId)
-			return
+		} else {
+			await this.envelopes.save(envelope)
+			await this.distribution.toOtherPeers(network, envelope, sender.id)
 		}
 
-		await this.envelopes.save(envelope)
-		await this.distribution.toOtherPeers(network, envelope, sender.id)
+		// Counted once it is kept or delivered: a message that failed on the way isn't paid for.
+		await this.metering.record(ownerId, 1)
 	}
 }
